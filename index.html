@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>รักจ้วนน 💕</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, Arial;
+      background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #6c567b 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 50px 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: slideIn 0.8s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #c06c84;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .heart { display: inline-block; color: #ff6b9d; margin: 0 5px; }
+    .message {
+      font-size: 1.2rem;
+      color: #333;
+      margin: 20px 0;
+      line-height: 1.8;
+    }
+    .emoji {
+      font-size: 3rem;
+      margin: 20px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .yes-btn {
+      background: linear-gradient(135deg, #ff6b9d, #c06c84);
+      color: white;
+      grid-column: 1 / -1;
+    }
+    .yes-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+    }
+    .no-btn {
+      background: #e0e0e0;
+      color: #666;
+    }
+    .no-btn:hover {
+      transform: translateX(100px);
+    }
+    .response {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #ff6b9d;
+      display: none;
+      animation: appear 0.5s ease;
+    }
+    @keyframes appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #ff6b9d;
+      pointer-events: none;
+      animation: confettiFall 3s ease-in-out forwards;
+    }
+    @keyframes confettiFall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .stars {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 1.5s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1><span class="heart">💕</span> เธอร้ากเค้ามัยย <span class="heart">💕</span></h1>
+    
+    <div class="emoji">💑</div>
+    
+    <p class="message">
+      ตั้งแต่เค้าเจอเธอ <br>
+      เค้าก้อยู้เยยว่าา <strong>เค้าร้ากจ้วนปุ้ปิ้้</strong> 💖 <br><br>
+      วันนี้เค้าจาบอกเธอว่าา <br>
+      <strong>เค้ารักเธอตี้จูดดด</strong> ❤️
+    </p>
+
+    <div class="emoji">🌹</div>
+
+    <div class="buttons">
+      <button class="no-btn" id="noBtn" onmouseover="moveButton()">ไม่</button>
+      <button class="yes-btn" id="yesBtn" onclick="showResponse()">ร้ากกจิิ 😘</button>
+    </div>
+
+    <div class="response" id="response">
+      <p>💕 เค้าก้อรักเธอตี้จูดดด 💕</p>
+      <div style="font-size: 4rem; margin-top: 20px;">
+        💑 🎉 💕 🌹 ✨
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function moveButton() {
+      const btn = document.getElementById('noBtn');
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      btn.style.position = 'fixed';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    function showResponse() {
+      const response = document.getElementById('response');
+      response.style.display = 'block';
+      
+      for (let i = 0; i < 30; i++) {
+        createConfetti();
+      }
+    }
+
+    function createConfetti() {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.top = '-10px';
+      confetti.style.background = ['#ff6b9d', '#c06c84', '#ff69b4', '#ffb6c1'][Math.floor(Math.random() * 4)];
+      document.body.appendChild(confetti);
+      
+      setTimeout(() => confetti.remove(), 3000);
+    }
+  </script>
+</body>
+</html>
